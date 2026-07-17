@@ -168,6 +168,23 @@
     }
     html += '</p>';
 
+    if (data.messageSize) {
+      const ms = data.messageSize;
+      const human =
+        ms.bytes >= 1024 * 1024 ? `${ms.mb} MB` : ms.bytes >= 1024 ? `${ms.kb} KB` : `${ms.bytes} B`;
+      const sizeLabel = `${human}（${ms.bytes} bytes）`;
+      const limitLabel = `${ms.limitMb} MB`;
+      if (ms.withinLimit) {
+        html += `<p>请求体约 <strong>${escapeHtml(String(sizeLabel))}</strong> / 限制 ${escapeHtml(
+          String(limitLabel)
+        )}</p>`;
+      } else {
+        html += `<p style="color:var(--danger)">请求体约 <strong>${escapeHtml(
+          String(sizeLabel)
+        )}</strong> 已超过限制 ${escapeHtml(String(limitLabel))}</p>`;
+      }
+    }
+
     if (data.failed && data.failed.length) {
       html += '<p>失败详情：</p><ul>';
       for (const f of data.failed) {
