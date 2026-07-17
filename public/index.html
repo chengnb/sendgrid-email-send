@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SendGrid 批量发信器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>SendGrid 批量发信器</h1>
+        <p class="subtitle">本地工具 · 调用 Mail Send API · API Key 不落盘</p>
+      </header>
+
+      <form id="sendForm" class="card" autocomplete="off">
+        <section class="section">
+          <h2>发件配置</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span>发件邮箱 <em>*</em></span>
+              <input
+                type="email"
+                name="fromEmail"
+                id="fromEmail"
+                required
+                placeholder="已在 SendGrid 验证的发件地址"
+              />
+            </label>
+            <label class="field">
+              <span>SendGrid API Key <em>*</em></span>
+              <input
+                type="password"
+                name="apiKey"
+                id="apiKey"
+                required
+                placeholder="SG.xxxxxx"
+                autocomplete="off"
+              />
+            </label>
+            <label class="field">
+              <span>回信邮箱</span>
+              <input type="email" name="replyTo" id="replyTo" placeholder="可选" />
+            </label>
+            <label class="field">
+              <span>发件人昵称</span>
+              <input type="text" name="fromName" id="fromName" placeholder="显示名称" />
+            </label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>邮件内容</h2>
+          <label class="field">
+            <span>主题 <em>*</em></span>
+            <input type="text" name="subject" id="subject" required placeholder="邮件主题" />
+          </label>
+          <label class="field">
+            <span>内容（HTML）<em>*</em></span>
+            <textarea
+              name="htmlContent"
+              id="htmlContent"
+              rows="12"
+              required
+              placeholder="<p>你好，支持 HTML 格式</p>"
+            ></textarea>
+          </label>
+          <div class="preview-row">
+            <button type="button" id="previewBtn" class="btn btn-ghost">预览 HTML</button>
+            <button type="button" id="previewCloseBtn" class="btn btn-ghost hidden">关闭预览</button>
+          </div>
+          <div id="previewBox" class="preview-box hidden">
+            <iframe id="previewFrame" title="HTML 预览" sandbox=""></iframe>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>收件人（批量）</h2>
+          <p class="hint">每行一个邮箱，支持 <code>Name &lt;email@domain.com&gt;</code>。可与文件同时使用，服务端去重合并。</p>
+          <label class="field">
+            <span>收件人列表</span>
+            <textarea
+              name="recipientsText"
+              id="recipientsText"
+              rows="8"
+              placeholder="user1@example.com&#10;张三 &lt;user2@example.com&gt;"
+            ></textarea>
+          </label>
+          <label class="field">
+            <span>或上传 TXT / CSV</span>
+            <input type="file" id="recipientsFile" accept=".txt,.csv,text/plain,text/csv" />
+          </label>
+        </section>
+
+        <section class="section">
+          <h2>附件</h2>
+          <div class="attach-controls">
+            <label class="btn btn-secondary file-btn">
+              添加附件
+              <input type="file" id="attachInput" multiple hidden />
+            </label>
+            <button type="button" id="clearAttachBtn" class="btn btn-ghost">清空附件</button>
+          </div>
+          <ul id="attachList" class="attach-list">
+            <li class="empty-hint">暂无附件</li>
+          </ul>
+        </section>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">开始批量发送</button>
+        </div>
+      </form>
+
+      <div id="result" class="card result hidden" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

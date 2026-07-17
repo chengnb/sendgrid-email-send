@@ -1,0 +1,23 @@
+{
+  "name": "sendgrid-email-send",
+  "version": "1.0.0",
+  "description": "SendGrid 批量邮件发送工具（本地 Web 界面）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "sendgrid",
+    "email",
+    "batch"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.2.0"
+  }
+}
